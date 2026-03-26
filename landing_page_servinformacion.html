@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:#f8f9fb;color:#1a1a2e}
+  :root{--red:#D0131F;--blue:#008DD4;--dark:#1a1a1a;--accent:#D0131F;--light:#f4f8fc;--white:#fff;--gray:#6b7280;--border:#dde6ef;--gmp:#1a73e8}
+
+  nav{background:#008DD4;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:68px;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,141,212,.25)}
+  .logo-area{display:flex;align-items:center;gap:12px}
+  .logo-svg{height:42px;width:auto}
+  .nav-links{display:flex;gap:1.5rem;align-items:center}
+  .nav-link{color:rgba(255,255,255,.7);font-size:13px;cursor:pointer;transition:color .2s;background:none;border:none;font-family:inherit}
+  .nav-link:hover{color:#fff}
+  .nav-cta{background:#D0131F;color:#fff;border:none;padding:9px 20px;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;transition:background .2s}
+  .nav-cta:hover{background:#a50f18}
+
+  .hero{background:linear-gradient(135deg,#006fa3 0%,#008DD4 55%,#00a8e0 100%);padding:5rem 2rem 4rem;text-align:center;position:relative;overflow:hidden}
+  .hero-badge{display:inline-block;background:rgba(208,19,31,.15);border:1px solid rgba(208,19,31,.5);color:#ffb3b6;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:5px 14px;border-radius:20px;margin-bottom:1.5rem}
+  .hero h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:700;color:#fff;line-height:1.2;margin-bottom:1.2rem;max-width:820px;margin-left:auto;margin-right:auto}
+  .hero h1 span{color:#e74c3c}
+  .hero p{font-size:1.1rem;color:rgba(255,255,255,.75);max-width:640px;margin:0 auto 2.2rem;line-height:1.7}
+  .hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn-primary{background:#e74c3c;color:#fff;border:none;padding:13px 28px;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;transition:all .2s}
+  .btn-primary:hover{background:#c0392b;transform:translateY(-1px)}
+  .btn-secondary{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.35);padding:13px 28px;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;transition:all .2s}
+  .btn-secondary:hover{border-color:#fff;background:rgba(255,255,255,.07)}
+
+  .stats{background:#fff;padding:1.8rem 2rem;display:flex;justify-content:center;gap:3rem;flex-wrap:wrap;border-bottom:1px solid var(--border)}
+  .stat{text-align:center}
+  .stat-num{font-size:2rem;font-weight:700;color:#1a2a5e}
+  .stat-num span{color:#e74c3c}
+  .stat-label{font-size:12px;color:var(--gray);text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+
+  section{max-width:1100px;margin:0 auto;padding:3rem 1.5rem}
+  .section-label{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#e74c3c;margin-bottom:.5rem}
+  .section-title{font-size:clamp(1.5rem,3vw,2.1rem);font-weight:700;color:#1a2a5e;margin-bottom:.6rem;line-height:1.25}
+  .section-sub{font-size:1rem;color:var(--gray);max-width:660px;line-height:1.7;margin-bottom:2rem}
+
+  /* VALOR */
+  .valor-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem}
+  .valor-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:1.4rem;transition:box-shadow .2s,transform .2s}
+  .valor-card:hover{box-shadow:0 6px 24px rgba(26,42,94,.08);transform:translateY(-2px)}
+  .valor-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:1rem}
+  .icon-blue{background:#eef2ff}.icon-red{background:#fff1f0}.icon-teal{background:#e6fff9}.icon-orange{background:#fff7e6}
+  .valor-card h3{font-size:15px;font-weight:700;color:#008DD4;margin-bottom:.5rem}
+  .valor-card p{font-size:13.5px;color:var(--gray);line-height:1.6}
+  .quote-block{background:#008DD4;border-radius:14px;padding:2rem 2.5rem;margin:2.5rem 0;text-align:center}
+  .quote-block blockquote{font-size:1.2rem;color:#fff;font-style:italic;line-height:1.6;max-width:700px;margin:0 auto}
+  .quote-block blockquote span{color:#ffe0e0}
+
+  /* ACCORDION */
+  .solutions-wrap{display:flex;flex-direction:column;gap:.75rem}
+  .sol-item{background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:box-shadow .2s}
+  .sol-item.open{box-shadow:0 4px 20px rgba(0,141,212,.12);border-color:#008DD4}
+  .sol-header{display:flex;align-items:center;gap:16px;padding:1.2rem 1.5rem;cursor:pointer;user-select:none}
+  .sol-header:hover{background:#f0f8fd}
+  .sol-num{min-width:36px;height:36px;border-radius:8px;background:#008DD4;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+  .sol-num.gmp{background:#1a73e8}
+  .sol-title-area{flex:1}
+  .sol-name{font-size:16px;font-weight:700;color:#008DD4}
+  .sol-subtitle{font-size:12px;color:var(--gray);margin-top:2px}
+  .sol-badge{font-size:11px;font-weight:600;padding:4px 10px;border-radius:20px;background:#e6f4fb;color:#008DD4;white-space:nowrap}
+  .sol-badge.gmp{background:#e8f0fe;color:#1a73e8}
+  .sol-chevron{font-size:18px;color:var(--gray);transition:transform .25s;line-height:1}
+  .sol-item.open .sol-chevron{transform:rotate(180deg)}
+  .sol-body{display:none;padding:0 1.5rem 1.5rem;border-top:1px solid var(--border)}
+  .sol-item.open .sol-body{display:block}
+  .sol-intro{font-size:14px;color:var(--gray);line-height:1.7;margin:1.2rem 0 1.4rem;padding:1rem 1.2rem;background:#f0f8fd;border-radius:8px;border-left:3px solid #008DD4}
+  .sol-intro.gmp-border{border-left-color:#1a73e8}
+  .sol-quote{font-style:italic;color:#008DD4;font-size:14px;font-weight:500}
+
+  .features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem;margin-bottom:1.2rem}
+  .feature-card{background:#f0f8fd;border-radius:8px;padding:.9rem 1rem;border:1px solid #cce8f4}
+  .feature-card .feat-name{font-size:13px;font-weight:700;color:#008DD4;margin-bottom:.3rem}
+  .feature-card .feat-desc{font-size:12.5px;color:var(--gray);line-height:1.5}
+  .feat-value{font-size:11.5px;color:#2e7d32;font-weight:600;margin-top:.4rem}
+
+  .metrics-row{display:flex;gap:1rem;flex-wrap:wrap;margin:1.2rem 0}
+  .metric{background:#e6f4fb;border-radius:8px;padding:.7rem 1rem;text-align:center;min-width:110px;flex:1}
+  .metric.gmp{background:#e8f0fe}
+  .metric-num{font-size:1.5rem;font-weight:700;color:#008DD4}
+  .metric.gmp .metric-num{color:#1a73e8}
+  .metric-lbl{font-size:11px;color:#0077b3;text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+  .metric.gmp .metric-lbl{color:#1a73e8}
+
+  .compare-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:1rem}
+  .compare-table th{background:#008DD4;color:#fff;padding:.65rem .9rem;text-align:left;font-weight:600;font-size:12px}
+  .compare-table td{padding:.6rem .9rem;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.5}
+  .compare-table tr:last-child td{border-bottom:none}
+  .compare-table .bad{color:#D0131F;font-weight:500}
+  .compare-table .good{color:#1a7a4a;font-weight:500}
+  .compare-table tr:nth-child(even) td{background:#f0f8fd}
+
+  .pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.9rem;margin-top:1rem}
+  .pillar{border:1px solid #cce8f4;border-radius:10px;padding:1rem;background:#fff}
+  .pillar-n{font-size:11px;font-weight:700;color:#D0131F;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.4rem}
+  .pillar h4{font-size:14px;font-weight:700;color:#008DD4;margin-bottom:.4rem}
+  .pillar p{font-size:12.5px;color:var(--gray);line-height:1.5}
+
+  /* GMP FAMILIES */
+  .gmp-families{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin:1.5rem 0}
+  .gmp-family{border-radius:10px;padding:1.1rem;border:1px solid var(--border);background:#fff;transition:box-shadow .2s,transform .2s}
+  .gmp-family:hover{box-shadow:0 4px 16px rgba(26,115,232,.1);transform:translateY(-2px)}
+  .gmp-family-icon{width:38px;height:38px;border-radius:8px;background:#e8f0fe;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:.8rem}
+  .gmp-family h4{font-size:14px;font-weight:700;color:#1a2a5e;margin-bottom:.3rem}
+  .gmp-family p{font-size:12.5px;color:var(--gray);line-height:1.5;margin-bottom:.7rem}
+  .gmp-apis{display:flex;flex-direction:column;gap:.3rem}
+  .gmp-api{font-size:12px;color:#1a73e8;background:#e8f0fe;padding:3px 8px;border-radius:5px;font-weight:500;display:inline-block;width:fit-content}
+
+  .gmp-table{width:100%;border-collapse:collapse;font-size:13px;margin:1rem 0}
+  .gmp-table th{background:#008DD4;color:#fff;padding:.6rem .9rem;text-align:left;font-weight:600;font-size:12px}
+  .gmp-table td{padding:.6rem .9rem;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.5;color:#1a1a1a}
+  .gmp-table tr:nth-child(even) td{background:#f0f8fd}
+  .gmp-table tr:last-child td{border-bottom:none}
+  .gmp-table .api-name{font-weight:700;color:#008DD4}
+  .gmp-table .vc{color:#2e7d32;font-weight:600;font-size:12px}
+
+  .gmp-clusters{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;margin-top:1.2rem}
+  .gmp-cluster{border:1px solid #cce8f4;border-radius:10px;padding:1.1rem;background:#fff}
+  .gmp-cluster h4{font-size:14px;font-weight:700;color:#008DD4;margin-bottom:.3rem}
+  .gmp-cluster .cluster-sub{font-size:12px;color:#D0131F;font-weight:600;margin-bottom:.7rem}
+  .gmp-cluster ul{list-style:none;display:flex;flex-direction:column;gap:.4rem}
+  .gmp-cluster li{font-size:12.5px;color:var(--gray);padding:.4rem .7rem;background:#f0f8fd;border-radius:6px;border-left:2px solid #008DD4;line-height:1.45}
+  .gmp-cluster li strong{color:#008DD4}
+
+  /* INDUSTRIAS */
+  .industry-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem}
+  .ind-tab{padding:8px 16px;border-radius:20px;font-size:13px;font-weight:600;cursor:pointer;border:1.5px solid var(--border);background:#fff;color:var(--gray);transition:all .2s}
+  .ind-tab.active{background:#008DD4;color:#fff;border-color:#008DD4}
+  .ind-tab:hover:not(.active){border-color:#008DD4;color:#008DD4}
+  .ind-panels .ind-panel{display:none}
+  .ind-panels .ind-panel.active{display:block}
+  .ind-content{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:start}
+  @media(max-width:620px){.ind-content{grid-template-columns:1fr}}
+  .ind-left h3{font-size:18px;font-weight:700;color:#008DD4;margin-bottom:.5rem}
+  .ind-left p{font-size:14px;color:var(--gray);line-height:1.65;margin-bottom:1rem}
+  .ind-left .reto{font-size:13px;font-weight:700;color:#D0131F;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.4rem}
+  .use-list{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+  .use-list li{font-size:13.5px;color:#008DD4;padding:.55rem .8rem;background:#e6f4fb;border-radius:7px;border-left:3px solid #008DD4;line-height:1.5}
+  .use-list li span{color:var(--gray);font-weight:400}
+  .ind-right{background:#f0f8fd;border-radius:12px;padding:1.2rem;border:1px solid #cce8f4}
+  .ind-right h4{font-size:12px;font-weight:700;color:#008DD4;margin-bottom:.6rem;text-transform:uppercase;letter-spacing:.06em}
+  .sol-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.8rem}
+  .sol-tag{font-size:12px;background:#008DD4;color:#fff;padding:4px 10px;border-radius:20px;font-weight:500}
+  .sol-tag.gmp-tag{background:#1a73e8}
+  .country-chips{display:flex;flex-wrap:wrap;gap:.4rem}
+  .chip{font-size:12px;background:#fff;border:1px solid var(--border);color:var(--gray);padding:4px 10px;border-radius:20px}
+
+  /* PAÍSES */
+  .countries-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:1rem;margin-top:2rem}
+  .country-card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:1rem;text-align:center}
+  .country-flag{font-size:28px;margin-bottom:.5rem;display:block}
+  .country-name{font-size:14px;font-weight:700;color:#1a2a5e;margin-bottom:.3rem}
+  .country-norms{font-size:11.5px;color:#e74c3c;font-weight:600;margin-bottom:.3rem}
+  .country-focus{font-size:11.5px;color:var(--gray)}
+
+  .cta-section{background:linear-gradient(135deg,#1a2a5e,#2c3e7a);border-radius:16px;padding:3.5rem 2rem;text-align:center;margin:3rem 1.5rem}
+  .cta-section h2{font-size:2rem;font-weight:700;color:#fff;margin-bottom:.8rem}
+  .cta-section p{color:rgba(255,255,255,.75);font-size:1rem;max-width:500px;margin:0 auto 2rem;line-height:1.65}
+  .cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+  /* DIVIDER CON LABEL */
+  .section-divider{background:#1a73e8;padding:.6rem 1.5rem;text-align:center}
+  .section-divider span{color:#fff;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+
+  footer{background:#1a2a5e;color:rgba(255,255,255,.5);text-align:center;padding:1.5rem;font-size:12.5px}
+  footer span{color:#f08080}
+  .info-box{font-size:13px;color:var(--gray);padding:.8rem 1rem;background:#f8f9fb;border-radius:8px;border-left:3px solid #1a2a5e;margin-top:.8rem;line-height:1.6}
+  .info-box.gmp{border-left-color:#1a73e8}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo-area">
+    <!-- Logo Servinformación versión blanca para nav azul -->
+    <svg class="logo-svg" viewBox="0 0 360 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Isotipo fiel al original: corazon-globo con Latinoamerica -->
+      <!-- Cuerpo principal rojo -->
+      <path d="M34 4 C26 4 19 8 15 14 C11 20 10 27 13 33 C16 39 20 43 24 47 C27 51 30 56 34 62 C38 56 41 51 44 47 C48 43 52 39 55 33 C58 27 57 20 53 14 C49 8 42 4 34 4Z" fill="#D0131F"/>
+      <!-- Zona azul superior izquierda del globo -->
+      <path d="M15 14 C19 8 26 4 34 4 C28 4 22 7 18 12 C16 13 15 14 15 14Z" fill="#008DD4"/>
+      <!-- Zona azul derecha -->
+      <path d="M53 14 C49 8 42 4 34 4 C40 4 46 7 50 12 C51 13 53 14 53 14Z" fill="#008DD4"/>
+      <!-- Franjas/cintas blancas características del isotipo -->
+      <path d="M11 22 Q18 18 26 20 Q30 21 34 20 Q38 19 42 20 Q50 22 57 18" stroke="white" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <path d="M10 30 Q17 26 25 28 Q29 29 34 28 Q39 27 43 28 Q51 30 58 26" stroke="white" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <path d="M12 39 Q19 36 26 37 Q30 38 34 37 Q38 36 42 37 Q49 39 55 36" stroke="white" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <!-- Texto principal blanco -->
+      <text x="74" y="36" font-family="'Segoe UI',Arial,sans-serif" font-weight="700" font-size="23" fill="#ffffff" letter-spacing="-0.4">servinformación</text>
+      <!-- Slogan -->
+      <text x="74" y="52" font-family="'Segoe UI',Arial,sans-serif" font-size="9" fill="rgba(255,255,255,0.82)" letter-spacing="2.2">LOCALIZACIÓN INTELIGENTE</text>
+    </svg>
+  </div>
+  <div class="nav-links">
+    <button class="nav-link" onclick="scrollTo('soluciones')">Soluciones</button>
+    <button class="nav-link" onclick="scrollTo('gmp')">Google Maps</button>
+    <button class="nav-link" onclick="scrollTo('industrias')">Industrias</button>
+    <button class="nav-link" onclick="scrollTo('paises')">Cobertura</button>
+  </div>
+  <button class="nav-cta" onclick="scrollTo('cta')">Solicitar Demo</button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">Logistics Suite · Powered by Google Maps Platform</div>
+  <h1>Domina tu Operación Logística.<br><span>Antes de Encender el Motor.</span></h1>
+  <p>El ecosistema que limpia datos, blinda tu operación y optimiza costos en cada etapa — desde la planificación inteligente hasta la entrega final, potenciado con inteligencia geoespacial de Google.</p>
+  <div class="hero-btns">
+    <button class="btn-primary" onclick="scrollTo('soluciones')">Ver Soluciones</button>
+    <button class="btn-secondary" onclick="scrollTo('cta')">Hablar con un Experto</button>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><div class="stat-num">20<span>%</span></div><div class="stat-label">Reducción en km</div></div>
+  <div class="stat"><div class="stat-num">75<span>%</span></div><div class="stat-label">Menos tiempo admin</div></div>
+  <div class="stat"><div class="stat-num">6<span> meses</span></div><div class="stat-label">ROI comprobado</div></div>
+  <div class="stat"><div class="stat-num">250<span>M+</span></div><div class="stat-label">Lugares en GMP</div></div>
+  <div class="stat"><div class="stat-num">9<span>+</span></div><div class="stat-label">Países LATAM</div></div>
+</div>
+
+<!-- PROPUESTA DE VALOR -->
+<section>
+  <div class="section-label">Propuesta de valor</div>
+  <div class="section-title">No vendemos software.<br>Vendemos el fin del caos logístico.</div>
+  <div class="section-sub">Un ecosistema que limpia datos, protege la gestión y optimiza costos antes de que el primer vehículo salga a ruta.</div>
+  <div class="valor-grid">
+    <div class="valor-card"><div class="valor-icon icon-red">🚫</div><h3>Caos de datos</h3><p>Direcciones incorrectas y rutas manuales generan el 80% de las entregas fallidas. Lo resolvemos antes de rutear con saneamiento geoespacial.</p></div>
+    <div class="valor-card"><div class="valor-icon icon-blue">👁️</div><h3>Ceguera operativa</h3><p>Una vez que el camión sale, la operación se convierte en una caja negra. Nuestra plataforma entrega visibilidad total en tiempo real.</p></div>
+    <div class="valor-card"><div class="valor-icon icon-orange">⚖️</div><h3>Exposición legal y financiera</h3><p>Multas millonarias, documentos vencidos y combustible robado. Los blindamos con automatización y evidencia digital irrefutable.</p></div>
+    <div class="valor-card"><div class="valor-icon icon-teal">🔗</div><h3>Ecosistema simbiótico</h3><p>Cada módulo que adoptas hace que el siguiente sea indispensable. Un solo ecosistema integrado, no soluciones aisladas.</p></div>
+  </div>
+  <div class="quote-block">
+    <blockquote>"No vendemos algoritmos; vendemos la <span>eliminación de multas</span>, ahorro directo de combustible y <span>visibilidad total</span> del negocio."</blockquote>
+  </div>
+</section>
+
+<!-- SOLUCIONES ACCORDION -->
+<section id="soluciones">
+  <div class="section-label">Ecosistema de soluciones</div>
+  <div class="section-title">Cuatro soluciones propias. Una operación bajo control.</div>
+  <div class="section-sub">Cada etapa de tu cadena logística tiene un momento crítico. Haz clic en cada solución para explorar sus capacidades y beneficios.</div>
+
+  <div class="solutions-wrap">
+    <!-- ServiRoutes -->
+    <div class="sol-item" id="sol1">
+      <div class="sol-header" onclick="toggle('sol1')">
+        <div class="sol-num">01</div>
+        <div class="sol-title-area">
+          <div class="sol-name">ServiRoutes — El Cerebro</div>
+          <div class="sol-subtitle">Optimización · Planificación inteligente antes de salir a ruta</div>
+        </div>
+        <span class="sol-badge">Optimización</span>
+        <span class="sol-chevron">⌄</span>
+      </div>
+      <div class="sol-body">
+        <div class="sol-intro"><span class="sol-quote">"ServiRoutes no es solo un planificador de rutas; es Certeza Operativa en entornos caóticos. Limpia los datos, blinda la operación y optimiza costos antes de encender el motor."</span></div>
+        <div class="metrics-row">
+          <div class="metric"><div class="metric-num">20%</div><div class="metric-lbl">Ahorro en km</div></div>
+          <div class="metric"><div class="metric-num">Minutos</div><div class="metric-lbl">vs. horas de planif.</div></div>
+          <div class="metric"><div class="metric-num">15-20%</div><div class="metric-lbl">Menos costos diarios</div></div>
+          <div class="metric"><div class="metric-num">500pts</div><div class="metric-lbl">Clustering por petición</div></div>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card"><div class="feat-name">Optimización de rutas</div><div class="feat-desc">Asignación inteligente con ventanas horarias, capacidades, descansos y depósitos múltiples.</div><div class="feat-value">✓ 15–20% menos costos operativos diarios</div></div>
+          <div class="feature-card"><div class="feat-name">Matriz de distancia</div><div class="feat-desc">Cálculo masivo de tiempos entre múltiples orígenes y destinos. Matrices 100×100 en configuración estándar.</div><div class="feat-value">✓ Motor de cálculo instantáneo a gran escala</div></div>
+          <div class="feature-card"><div class="feat-name">Routing real</div><div class="feat-desc">Rutas con restricciones viales y tráfico real. Arquitectura polimórfica con historial nativo para auditorías.</div><div class="feat-value">✓ Rutas ejecutables en la calle</div></div>
+          <div class="feature-card"><div class="feat-name">Clustering</div><div class="feat-desc">Agrupación asíncrona de hasta 500 puntos por petición en lotes escalables. No congela los sistemas del cliente.</div><div class="feat-value">✓ Dominio en alta densidad urbana</div></div>
+          <div class="feature-card"><div class="feat-name">Map Matching</div><div class="feat-desc">Alineación de trazas GPS crudas al mapa vial. Hasta 2.000 coordenadas por petición.</div><div class="feat-value">✓ Auditoría antifraude "Plan vs. Real"</div></div>
+          <div class="feature-card"><div class="feat-name">Isocronas</div><div class="feat-desc">Áreas de cobertura por tiempo (hasta 6.000 seg.) o distancia (hasta 25 km). Multimodal: camión, moto, a pie.</div><div class="feat-value">✓ Promesas de entrega exactas</div></div>
+        </div>
+        <div class="info-box"><strong style="color:#008DD4">Diferenciales exclusivos:</strong> Motor híbrido Open Source + Google (costo marginal casi cero) · Bring Your Own Map (BYOM) para minas y fincas sin mapas públicos · Modelo Serverless sin pago por vehículos inactivos · Saneamiento previo de direcciones vía SitiData.</div>
+      </div>
+    </div>
+
+    <!-- Smart1 -->
+    <div class="sol-item" id="sol2">
+      <div class="sol-header" onclick="toggle('sol2')">
+        <div class="sol-num">02</div>
+        <div class="sol-title-area">
+          <div class="sol-name">Smart1 by Datarutas — El Escudo</div>
+          <div class="sol-subtitle">Primera Milla · Torre de Control Activa antes del despacho</div>
+        </div>
+        <span class="sol-badge">RegTech</span>
+        <span class="sol-chevron">⌄</span>
+      </div>
+      <div class="sol-body">
+        <div class="sol-intro"><span class="sol-quote">"Smart1 no es un GPS. Es una Torre de Control Activa que determina qué debe hacer cada vehículo, garantizando despachos legalmente viables y económicamente rentables."</span></div>
+        <div class="metrics-row">
+          <div class="metric"><div class="metric-num">0</div><div class="metric-lbl">Multas sobreestadía</div></div>
+          <div class="metric"><div class="metric-num">6 meses</div><div class="metric-lbl">ROI comprobado</div></div>
+          <div class="metric"><div class="metric-num">100%</div><div class="metric-lbl">Despachos normativa</div></div>
+        </div>
+        <div class="pillars">
+          <div class="pillar"><div class="pillar-n">Pilar 1</div><h4>Pantalla Aeropuerto</h4><p>Tablero centralizado con URLs dinámicas. Visibilidad 360° que orquesta muelles en tiempo real y elimina llamadas constantes.</p></div>
+          <div class="pillar"><div class="pillar-n">Pilar 2</div><h4>Motor de Reglas</h4><p>Hard-Stop automático si hay documentos vencidos, fatiga o incumplimiento normativo (SICE-TAC, NOM-087, Decreto 1017). Evidencia fiscal y legal.</p></div>
+          <div class="pillar"><div class="pillar-n">Pilar 3</div><h4>Ecosistema Móvil</h4><p>SDK y App nativa. 100% de adopción en flota tercerizada con integración transparente a las apps que los conductores ya usan.</p></div>
+        </div>
+        <table class="compare-table" style="margin-top:1.2rem">
+          <tr><th>Criterio</th><th>GPS Común</th><th>Smart1</th></tr>
+          <tr><td>Visibilidad</td><td class="bad">Caja negra pasiva en el patio</td><td class="good">360° con Pantalla Aeropuerto</td></tr>
+          <tr><td>Acción</td><td class="bad">Observación pasiva</td><td class="good">Matching automático camiones y rutas</td></tr>
+          <tr><td>Legal</td><td class="bad">Expuesto a siniestros e ilícitos</td><td class="good">Bloqueo preventivo automático</td></tr>
+          <tr><td>ROI</td><td class="bad">Gasto operativo fijo mensual</td><td class="good">Eliminación inmediata de penalidades</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- DataRutas -->
+    <div class="sol-item" id="sol3">
+      <div class="sol-header" onclick="toggle('sol3')">
+        <div class="sol-num">03</div>
+        <div class="sol-title-area">
+          <div class="sol-name">DataRutas — El Radar</div>
+          <div class="sol-subtitle">Milla Intermedia · Inteligencia logística en movimiento</div>
+        </div>
+        <span class="sol-badge">Field Intelligence</span>
+        <span class="sol-chevron">⌄</span>
+      </div>
+      <div class="sol-body">
+        <div class="sol-intro"><span class="sol-quote">"El fin de la ceguera operativa. DataRutas transforma la incertidumbre de la milla intermedia en información accionable mientras la flota está en movimiento."</span></div>
+        <div class="metrics-row">
+          <div class="metric"><div class="metric-num">40%</div><div class="metric-lbl">Menos tiempo de respuesta</div></div>
+          <div class="metric"><div class="metric-num">40%</div><div class="metric-lbl">Menos llamadas soporte</div></div>
+          <div class="metric"><div class="metric-num">Offline</div><div class="metric-lbl">Minas · Sótanos · Rurales</div></div>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card"><div class="feat-name">Torre de Control</div><div class="feat-desc">Visibilidad integral de la operación. Anticipación y resolución de excepciones antes de que el cliente reclame.</div></div>
+          <div class="feature-card"><div class="feat-name">Agendamiento en Caliente</div><div class="feat-desc">Módulo TAS: inyecta pedidos urgentes en rutas activas sin colapsar el cronograma existente.</div></div>
+          <div class="feature-card"><div class="feat-name">Transmisión Tiempo Real</div><div class="feat-desc">Sincronización Firebase con latencia cero. Control total del estado de la flota para reacciones inmediatas.</div></div>
+          <div class="feature-card"><div class="feat-name">Modo Offline + Auditoría</div><div class="feat-desc">Operación ininterrumpida sin señal. Fotos y firmas sincronizadas automáticamente al recuperar cobertura.</div></div>
+        </div>
+        <div class="info-box"><strong style="color:#1a2a5e">Detecta y actúa ante:</strong> Desvíos de ruta · Robo de combustible · Inhibidores de señal (Jamming) · Paradas no autorizadas · Tiempos muertos · Reintentos de entrega fallidos</div>
+      </div>
+    </div>
+
+    <!-- ServiForms -->
+    <div class="sol-item" id="sol4">
+      <div class="sol-header" onclick="toggle('sol4')">
+        <div class="sol-num">04</div>
+        <div class="sol-title-area">
+          <div class="sol-name">ServiForms V3 — El Cierre</div>
+          <div class="sol-subtitle">Última Milla · Captura inteligente con IA y antifraude</div>
+        </div>
+        <span class="sol-badge">AI Field Capture</span>
+        <span class="sol-chevron">⌄</span>
+      </div>
+      <div class="sol-body">
+        <div class="sol-intro"><span class="sol-quote">"No es un reemplazo del papel. Es el Sistema Nervioso Central de la operación en terreno: IA en campo, código antifraude dinámico y cero pérdida de datos."</span></div>
+        <div class="metrics-row">
+          <div class="metric"><div class="metric-num">75%</div><div class="metric-lbl">Menos tiempo admin</div></div>
+          <div class="metric"><div class="metric-num">99.8%</div><div class="metric-lbl">Precisión OCR</div></div>
+          <div class="metric"><div class="metric-num">0%</div><div class="metric-lbl">Fraude de entrega</div></div>
+          <div class="metric"><div class="metric-num">90+</div><div class="metric-lbl">Componentes configurables</div></div>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card"><div class="feat-name">Código Dinámico Antifraude</div><div class="feat-desc">Código con caducidad que valida la identidad del repartidor. Sin coincidencia = sin entrega registrada.</div><div class="feat-value">✓ Cero suplantaciones posibles</div></div>
+          <div class="feature-card"><div class="feat-name">IA Visual (OCR + Visión Computacional)</div><div class="feat-desc">Lee etiquetas, medidores y cuenta inventarios automáticamente con la cámara del dispositivo.</div><div class="feat-value">✓ 99.8% de precisión · Error humano = 0</div></div>
+          <div class="feature-card"><div class="feat-name">Analizador de Audio con IA</div><div class="feat-desc">Procesamiento de lenguaje natural en campo. Clasifica automáticamente respuestas desde audio capturado.</div><div class="feat-value">✓ Cero transcripción manual</div></div>
+          <div class="feature-card"><div class="feat-name">Formularios Dinámicos</div><div class="feat-desc">90+ componentes: firma digital, QR, fotografía, lógica condicional. Datos en tiempo real al ERP.</div><div class="feat-value">✓ Sin código, sin límites</div></div>
+          <div class="feature-card"><div class="feat-name">Offline-First</div><div class="feat-desc">Opera sin señal en minas, sótanos y zonas rurales. Sincronización automática al recuperar cobertura.</div><div class="feat-value">✓ Cero pérdida de datos</div></div>
+          <div class="feature-card"><div class="feat-name">BigQuery + GCP + API REST</div><div class="feat-desc">Analítica pesada en Google Cloud. SDK y API REST para integración nativa con ERP y TMS corporativos.</div><div class="feat-value">✓ Datos como ventaja competitiva</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEPARADOR GMP -->
+<div class="section-divider" id="gmp">
+  <span>Google Maps Platform — Inteligencia Geoespacial para tu Operación</span>
+</div>
+
+<!-- GMP SECTION -->
+<section>
+  <div class="section-label">Google Maps Platform</div>
+  <div class="section-title">Transformando datos de ubicación en ventajas competitivas</div>
+  <div class="section-sub">Como partner autorizado de Google Maps Platform, integramos el ecosistema geoespacial más completo del mundo directamente en tu operación logística. Cuatro familias de APIs que cubren todo el ciclo de inteligencia de ubicación.</div>
+
+  <!-- 4 Familias -->
+  <div class="gmp-families">
+    <div class="gmp-family">
+      <div class="gmp-family-icon">🗺️</div>
+      <h4>Familia Maps</h4>
+      <p>Crea experiencias visuales e interfaces dinámicas e interactivas para web y móvil.</p>
+      <div class="gmp-apis">
+        <span class="gmp-api">Dynamic & Static Maps</span>
+        <span class="gmp-api">3D Maps & Photorealistic Tiles</span>
+        <span class="gmp-api">Street View</span>
+        <span class="gmp-api">Aerial View & Elevation</span>
+      </div>
+    </div>
+    <div class="gmp-family">
+      <div class="gmp-family-icon">🧭</div>
+      <h4>Familia Routes</h4>
+      <p>Optimiza trayectos con datos de tráfico en tiempo real y restricciones geográficas reales.</p>
+      <div class="gmp-apis">
+        <span class="gmp-api">Compute Routes & Matrix</span>
+        <span class="gmp-api">Route Optimization</span>
+        <span class="gmp-api">Navigation SDK</span>
+        <span class="gmp-api">Roads API (Map Matching)</span>
+      </div>
+    </div>
+    <div class="gmp-family">
+      <div class="gmp-family-icon">📍</div>
+      <h4>Familia Places</h4>
+      <p>Más de 250 millones de lugares, validación de direcciones y búsqueda geoespacial avanzada.</p>
+      <div class="gmp-apis">
+        <span class="gmp-api">Address Validation</span>
+        <span class="gmp-api">Autocomplete</span>
+        <span class="gmp-api">Place Details & Photos</span>
+        <span class="gmp-api">Geocoding & Geolocation</span>
+        <span class="gmp-api">Nearby & Text Search</span>
+      </div>
+    </div>
+    <div class="gmp-family">
+      <div class="gmp-family-icon">📊</div>
+      <h4>Familia Analytics & Environment</h4>
+      <p>Insights geoespaciales a escala planetaria y datos ambientales sin experiencia en GIS.</p>
+      <div class="gmp-apis">
+        <span class="gmp-api">Roads Management Insights</span>
+        <span class="gmp-api">Places Insights</span>
+        <span class="gmp-api">Imagery Insights</span>
+        <span class="gmp-api">Air Quality & Weather API</span>
+        <span class="gmp-api">Grounding for GenAI</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Arsenal competitivo -->
+  <div style="margin:2rem 0 .5rem"><div class="section-label">Arsenal competitivo</div><div style="font-size:1.1rem;font-weight:700;color:#1a2a5e;margin-bottom:.4rem">¿Para qué sirve cada API en tu operación?</div></div>
+  <table class="gmp-table">
+    <tr><th>API</th><th>¿Qué resuelve al cliente?</th><th>Ventaja competitiva</th></tr>
+    <tr><td class="api-name">Routing</td><td>Ruta óptima secuencial con tráfico y restricciones geográficas.</td><td class="vc">Arquitectura polimórfica + historial nativo para auditorías.</td></tr>
+    <tr><td class="api-name">Matrix</td><td>"¿Quién está más cerca de quién?" entre decenas de puntos simultáneamente.</td><td class="vc">Motor híbrido Open Source: costo marginal casi cero para grandes volúmenes.</td></tr>
+    <tr><td class="api-name">Clustering</td><td>Segmentar masivamente miles de pedidos en zonas lógicas antes de rutear.</td><td class="vc">Capacidad asíncrona robusta: procesa volúmenes gigantes sin congelar sistemas.</td></tr>
+    <tr><td class="api-name">Map Matching</td><td>Alinear el recorrido GPS real del vehículo sobre las calles exactas del mapa.</td><td class="vc">Auditoría antifraude infalible: detecta cobros indebidos por kilometraje.</td></tr>
+    <tr><td class="api-name">Isocronas</td><td>"¿Hasta dónde puedo llegar en 15 minutos?" en tiempo o distancia.</td><td class="vc">Precisión multimodal (camión, moto, a pie) vital para delivery on-demand.</td></tr>
+    <tr><td class="api-name">Address Validation</td><td>Estandarizar y validar direcciones antes de rutear, eliminando entregas fallidas.</td><td class="vc">Gana a la competencia arreglando la dirección antes de que salga el camión.</td></tr>
+    <tr><td class="api-name">Route Optimization</td><td>Optimizar flotas completas con múltiples paradas y restricciones complejas.</td><td class="vc">Motor avanzado Google + integración directa con ServiRoutes y DataRutas.</td></tr>
+  </table>
+
+  <!-- Casos por cluster -->
+  <div style="margin:2rem 0 .5rem"><div class="section-label">Google Maps Platform por industria</div><div style="font-size:1.1rem;font-weight:700;color:#1a2a5e;margin-bottom:.4rem">Casos de uso geoespaciales por sector</div></div>
+  <div class="gmp-clusters">
+    <div class="gmp-cluster">
+      <h4>Logística, Transporte y Movilidad</h4>
+      <div class="cluster-sub">Eficiencia de activos y cumplimiento en el movimiento físico</div>
+      <ul>
+        <li><strong>Última Milla / Q-Commerce:</strong> Address Validation + Route Optimization para cero entregas fallidas con direcciones estandarizadas.</li>
+        <li><strong>Transporte 3PL:</strong> Compute Routes para costos reales, ventanas horarias y restricciones de cadena de frío.</li>
+        <li><strong>MaaS (Pasajeros):</strong> Compute Routes Matrix para asignación masiva del conductor ideal por proximidad y disponibilidad.</li>
+      </ul>
+    </div>
+    <div class="gmp-cluster">
+      <h4>Retail y Consumo Masivo (CPG)</h4>
+      <div class="cluster-sub">Expansión estratégica y cobertura de mercado sin fricciones</div>
+      <ul>
+        <li><strong>CPG Preventa:</strong> Route Optimization + Compute Routes Matrix para territorios de venta equilibrados y visitas maximizadas.</li>
+        <li><strong>Retail Omnicanal:</strong> Place Details + Nearby Search para nuevas aperturas sin canibalización de tiendas existentes.</li>
+        <li><strong>E-commerce:</strong> Autocomplete + Compute Routes para reducir abandono de carrito con tiempos de envío precisos.</li>
+      </ul>
+    </div>
+    <div class="gmp-cluster">
+      <h4>Servicios en Campo y Utilities</h4>
+      <div class="cluster-sub">Despliegue técnico inteligente para garantizar SLAs</div>
+      <ul>
+        <li><strong>Telcos e ISPs:</strong> Compute Routes Matrix para asignación por habilidad a la cita técnica más cercana.</li>
+        <li><strong>Utilities (agua, gas, energía):</strong> Route Optimization para cobertura del 100% de lecturas con menos recursos.</li>
+        <li><strong>Seguridad Privada:</strong> Roads API (Map Matching) para auditoría forense de corredores y patrullajes.</li>
+      </ul>
+    </div>
+    <div class="gmp-cluster">
+      <h4>Fintech y Seguros</h4>
+      <div class="cluster-sub">Gestión de riesgo territorial y comportamiento en terreno</div>
+      <ul>
+        <li><strong>Banca en Campo:</strong> Geolocation + Address Validation para validación irrefutable de visitas domiciliarias.</li>
+        <li><strong>Seguros Telemáticos (UBI):</strong> Roads API para auditar excesos de velocidad en vías específicas.</li>
+        <li><strong>Análisis de riesgo:</strong> Isocronas para definir zonas de cobertura y riesgo geográfico por tiempo/distancia.</li>
+      </ul>
+    </div>
+    <div class="gmp-cluster">
+      <h4>Agroindustria y Minería</h4>
+      <div class="cluster-sub">Trazabilidad en zonas remotas de alta complejidad</div>
+      <ul>
+        <li><strong>Agro-Logística:</strong> Roads API + Geocoding para reconstruir rutas en zonas rurales off-road sin direcciones formales.</li>
+        <li><strong>Minería y Petróleo:</strong> Roads API (Map Matching) para auditoría de maquinaria pesada en caminos privados.</li>
+        <li><strong>Construcción Industrial:</strong> Compute Routes + Route Optimization para entregas JIT bajo restricciones viales.</li>
+      </ul>
+    </div>
+    <div class="gmp-cluster">
+      <h4>La ventaja de integrar todo el ecosistema</h4>
+      <div class="cluster-sub">Cuatro familias, una sola fuente de verdad geoespacial</div>
+      <ul>
+        <li><strong>Visibilidad total:</strong> De la vista satelital global al detalle a nivel de calle.</li>
+        <li><strong>Precisión operativa:</strong> Reducción de costos logísticos y entregas fallidas con datos de ubicación verificados.</li>
+        <li><strong>Decisiones basadas en datos:</strong> Analytics geoespacial avanzado sin necesidad de especialistas GIS.</li>
+        <li><strong>Preparados para IA:</strong> Grounding for GenAI conecta LLMs con el conocimiento fáctico de Google Maps.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRIAS -->
+<section id="industrias" style="background:#fff;max-width:100%;padding:3rem 0">
+  <div style="max-width:1100px;margin:0 auto;padding:0 1.5rem">
+    <div class="section-label">Casos de uso por industria</div>
+    <div class="section-title">Soluciones diseñadas para los retos reales de cada sector</div>
+    <div class="section-sub">Selecciona tu industria y descubre qué soluciones y APIs de Google Maps Platform aplican a tus operaciones.</div>
+    <div class="industry-tabs">
+      <div class="ind-tab active" onclick="switchInd(0)">🚛 Logística</div>
+      <div class="ind-tab" onclick="switchInd(1)">🛒 Retail / CPG</div>
+      <div class="ind-tab" onclick="switchInd(2)">⚡ Utilities</div>
+      <div class="ind-tab" onclick="switchInd(3)">💳 Fintech</div>
+      <div class="ind-tab" onclick="switchInd(4)">🌾 Agro y Minería</div>
+      <div class="ind-tab" onclick="switchInd(5)">🏥 Salud</div>
+    </div>
+    <div class="ind-panels">
+      <div class="ind-panel active">
+        <div class="ind-content">
+          <div class="ind-left">
+            <div class="reto">Reto del sector</div>
+            <h3>Logística, Transporte y Movilidad</h3>
+            <p>Alta densidad de entregas, flotas tercerizadas, multas por sobreestadías y fraude en cada punto de entrega.</p>
+            <ul class="use-list">
+              <li><strong>Última Milla / Q-Commerce:</strong> <span>Ruteo dinámico + direcciones validadas para cero entregas fallidas</span></li>
+              <li><strong>Transporte 3PL y Cadena Frío:</strong> <span>Ventanas horarias, costos reales y control de temperatura en ruta</span></li>
+              <li><strong>MaaS (Pasajeros):</strong> <span>Asignación masiva del conductor ideal por zona y disponibilidad</span></li>
+              <li><strong>Control de patio y muelles:</strong> <span>Smart1 para orquestar llegadas y validar documentos antes de despachar</span></li>
+            </ul>
+          </div>
+          <div class="ind-right">
+            <h4>Suite aplicada</h4>
+            <div class="sol-tags"><span class="sol-tag">ServiRoutes</span><span class="sol-tag">Smart1</span><span class="sol-tag">DataRutas</span><span class="sol-tag">ServiForms</span></div>
+            <h4>APIs de Google Maps</h4>
+            <div class="sol-tags"><span class="sol-tag gmp-tag">Address Validation</span><span class="sol-tag gmp-tag">Route Optimization</span><span class="sol-tag gmp-tag">Compute Routes</span><span class="sol-tag gmp-tag">Roads API</span></div>
+            <h4>Países donde aplica</h4>
+            <div class="country-chips"><span class="chip">🇨🇴 Colombia</span><span class="chip">🇲🇽 México</span><span class="chip">🇧🇷 Brasil</span><span class="chip">🇵🇪 Perú</span><span class="chip">🇨🇱 Chile</span><span class="chip">🇦🇷 Argentina</span></div>
+            <div class="info-box gmp" style="margin-top:.8rem"><strong style="color:#1a2a5e">Normativas:</strong> Decreto 1017 (CO) · RNDC (CO) · Carta Porte / CFDI (MX) · NOM-087 (MX)</div>
+          </div>
+        </div>
+      </div>
+      <div class="ind-panel">
+        <div class="ind-content">
+          <div class="ind-left">
+            <div class="reto">Reto del sector</div>
+            <h3>Retail y Consumo Masivo</h3>
+            <p>Expansión a nuevos mercados, canibalización de tiendas, diseño de territorios de preventa y rutas de vendedores en campo.</p>
+            <ul class="use-list">
+              <li><strong>CPG Preventa:</strong> <span>Territorios equilibrados + visitas de preventa maximizadas</span></li>
+              <li><strong>Retail Omnicanal:</strong> <span>Inteligencia de ubicación para nuevas aperturas sin canibalización</span></li>
+              <li><strong>E-commerce:</strong> <span>Autocompletado de direcciones + tiempos de envío precisos</span></li>
+              <li><strong>Auditoría en PDV:</strong> <span>ServiForms para captura de pedidos y fotos en anaquel</span></li>
+            </ul>
+          </div>
+          <div class="ind-right">
+            <h4>Suite aplicada</h4>
+            <div class="sol-tags"><span class="sol-tag">ServiRoutes</span><span class="sol-tag">ServiForms</span></div>
+            <h4>APIs de Google Maps</h4>
+            <div class="sol-tags"><span class="sol-tag gmp-tag">Route Optimization</span><span class="sol-tag gmp-tag">Compute Routes Matrix</span><span class="sol-tag gmp-tag">Place Details</span><span class="sol-tag gmp-tag">Nearby Search</span><span class="sol-tag gmp-tag">Autocomplete</span></div>
+            <h4>Países donde aplica</h4>
+            <div class="country-chips"><span class="chip">🇨🇴 Colombia</span><span class="chip">🇲🇽 México</span><span class="chip">🇧🇷 Brasil</span><span class="chip">🇨🇱 Chile</span><span class="chip">🇦🇷 Argentina</span><span class="chip">🇪🇨 Ecuador</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="ind-panel">
+        <div class="ind-content">
+          <div class="ind-left">
+            <div class="reto">Reto del sector</div>
+            <h3>Servicios en Campo y Utilities</h3>
+            <p>Cobertura del 100% de lecturas con mínimo personal, SLAs estrictos, validación sin papel en zonas sin señal.</p>
+            <ul class="use-list">
+              <li><strong>Telcos e ISPs:</strong> <span>Asignación por habilidad a la cita técnica más cercana</span></li>
+              <li><strong>Agua y Gas:</strong> <span>Lectura automática de medidores con OCR (99.8% de precisión)</span></li>
+              <li><strong>Energía eléctrica:</strong> <span>Ruta optimizada para cobertura total con menos recursos</span></li>
+              <li><strong>Seguridad privada:</strong> <span>Auditoría forense de corredores con Map Matching</span></li>
+            </ul>
+          </div>
+          <div class="ind-right">
+            <h4>Suite aplicada</h4>
+            <div class="sol-tags"><span class="sol-tag">ServiForms V3</span><span class="sol-tag">ServiRoutes</span><span class="sol-tag">DataRutas</span></div>
+            <h4>APIs de Google Maps</h4>
+            <div class="sol-tags"><span class="sol-tag gmp-tag">Route Optimization</span><span class="sol-tag gmp-tag">Compute Routes Matrix</span><span class="sol-tag gmp-tag">Roads API</span></div>
+            <h4>Países donde aplica</h4>
+            <div class="country-chips"><span class="chip">🇨🇴 Colombia</span><span class="chip">🇲🇽 México</span><span class="chip">🇵🇪 Perú</span><span class="chip">🇨🇱 Chile</span><span class="chip">🇧🇴 Bolivia</span><span class="chip">🇪🇨 Ecuador</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="ind-panel">
+        <div class="ind-content">
+          <div class="ind-left">
+            <div class="reto">Reto del sector</div>
+            <h3>Fintech y Seguros</h3>
+            <p>Gestión de riesgo territorial, validación irrefutable de visitas domiciliarias y auditoría de comportamiento en terreno.</p>
+            <ul class="use-list">
+              <li><strong>Banca en Campo:</strong> <span>Check-in geolocalizado como evidencia irrefutable de visita</span></li>
+              <li><strong>Seguros Telemáticos UBI:</strong> <span>Auditoría GPS de velocidad en vías específicas</span></li>
+              <li><strong>Riesgo territorial:</strong> <span>Isocronas para zonas de cobertura y riesgo por tiempo/distancia</span></li>
+            </ul>
+          </div>
+          <div class="ind-right">
+            <h4>Suite aplicada</h4>
+            <div class="sol-tags"><span class="sol-tag">ServiForms</span><span class="sol-tag">DataRutas</span><span class="sol-tag">ServiRoutes</span></div>
+            <h4>APIs de Google Maps</h4>
+            <div class="sol-tags"><span class="sol-tag gmp-tag">Geolocation</span><span class="sol-tag gmp-tag">Address Validation</span><span class="sol-tag gmp-tag">Roads API</span><span class="sol-tag gmp-tag">Isocronas</span></div>
+            <h4>Países donde aplica</h4>
+            <div class="country-chips"><span class="chip">🇨🇴 Colombia</span><span class="chip">🇲🇽 México</span><span class="chip">🇧🇷 Brasil</span><span class="chip">🇨🇱 Chile</span><span class="chip">🇦🇷 Argentina</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="ind-panel">
+        <div class="ind-content">
+          <div class="ind-left">
+            <div class="reto">Reto del sector</div>
+            <h3>Agroindustria y Minería</h3>
+            <p>Trazabilidad en zonas remotas sin direcciones formales, maquinaria en caminos privados y operación sin señal.</p>
+            <ul class="use-list">
+              <li><strong>Agro-Logística:</strong> <span>Ruteo off-road sin mapas públicos con BYOM de ServiRoutes</span></li>
+              <li><strong>Minería y Petróleo:</strong> <span>Auditoría de maquinaria pesada en caminos privados</span></li>
+              <li><strong>Construcción industrial:</strong> <span>Entregas Just-in-Time bajo restricciones viales complejas</span></li>
+              <li><strong>Campo sin señal:</strong> <span>ServiForms Offline-First en minas y áreas rurales</span></li>
+            </ul>
+          </div>
+          <div class="ind-right">
+            <h4>Suite aplicada</h4>
+            <div class="sol-tags"><span class="sol-tag">ServiRoutes BYOM</span><span class="sol-tag">ServiForms Offline</span></div>
+            <h4>APIs de Google Maps</h4>
+            <div class="sol-tags"><span class="sol-tag gmp-tag">Roads API</span><span class="sol-tag gmp-tag">Geocoding</span><span class="sol-tag gmp-tag">Compute Routes</span></div>
+            <h4>Países donde aplica</h4>
+            <div class="country-chips"><span class="chip">🇨🇴 Colombia</span><span class="chip">🇵🇪 Perú</span><span class="chip">🇨🇱 Chile</span><span class="chip">🇧🇴 Bolivia</span><span class="chip">🇦🇷 Argentina</span><span class="chip">🇧🇷 Brasil</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="ind-panel">
+        <div class="ind-content">
+          <div class="ind-left">
+            <div class="reto">Reto del sector</div>
+            <h3>Salud y Cadena de Custodia</h3>
+            <p>Errores regulatorios en cadena de custodia, validación de medicamentos y trazabilidad de muestras y equipos médicos.</p>
+            <ul class="use-list">
+              <li><strong>Validación de medicamentos:</strong> <span>Escaneo de lote, fecha y nombre con OCR en ServiForms</span></li>
+              <li><strong>Cadena de custodia:</strong> <span>Foto + firma + GPS + timestamp como evidencia irrefutable</span></li>
+              <li><strong>Distribución farmacéutica:</strong> <span>Rutas con ventanas horarias estrictas y cadena de frío</span></li>
+            </ul>
+          </div>
+          <div class="ind-right">
+            <h4>Suite aplicada</h4>
+            <div class="sol-tags"><span class="sol-tag">ServiForms V3</span><span class="sol-tag">ServiRoutes</span><span class="sol-tag">DataRutas</span></div>
+            <h4>APIs de Google Maps</h4>
+            <div class="sol-tags"><span class="sol-tag gmp-tag">Route Optimization</span><span class="sol-tag gmp-tag">Compute Routes</span><span class="sol-tag gmp-tag">Geocoding</span></div>
+            <h4>Países donde aplica</h4>
+            <div class="country-chips"><span class="chip">🇨🇴 Colombia</span><span class="chip">🇲🇽 México</span><span class="chip">🇧🇷 Brasil</span><span class="chip">🇵🇪 Perú</span><span class="chip">🇨🇱 Chile</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAÍSES -->
+<section id="paises">
+  <div class="section-label">Cobertura geográfica</div>
+  <div class="section-title">Operamos donde opera LATAM</div>
+  <div class="section-sub">Arquitectura Offline-First diseñada para los retos logísticos y normativos de cada país de la región.</div>
+  <div class="countries-grid">
+    <div class="country-card"><span class="country-flag">🇨🇴</span><div class="country-name">Colombia</div><div class="country-norms">Decreto 1017 · RNDC</div><div class="country-focus">Transporte, CPG, Utilities</div></div>
+    <div class="country-card"><span class="country-flag">🇲🇽</span><div class="country-name">México</div><div class="country-norms">Carta Porte · NOM-087</div><div class="country-focus">Logística 3PL, Retail</div></div>
+    <div class="country-card"><span class="country-flag">🇧🇷</span><div class="country-name">Brasil</div><div class="country-norms">Normativas ANTT</div><div class="country-focus">Transporte, Minería</div></div>
+    <div class="country-card"><span class="country-flag">🇵🇪</span><div class="country-name">Perú</div><div class="country-norms">Regulación MTC</div><div class="country-focus">Minería, Agroindustria</div></div>
+    <div class="country-card"><span class="country-flag">🇨🇱</span><div class="country-name">Chile</div><div class="country-norms">Normativas tránsito</div><div class="country-focus">Minería, Retail</div></div>
+    <div class="country-card"><span class="country-flag">🇦🇷</span><div class="country-name">Argentina</div><div class="country-norms">Normativas provinciales</div><div class="country-focus">Agro-Logística, CPG</div></div>
+    <div class="country-card"><span class="country-flag">🇪🇨</span><div class="country-name">Ecuador</div><div class="country-norms">Regulación ANT</div><div class="country-focus">Distribución, Utilities</div></div>
+    <div class="country-card"><span class="country-flag">🇧🇴</span><div class="country-name">Bolivia</div><div class="country-norms">Operaciones remotas</div><div class="country-focus">Minería, Agro</div></div>
+    <div class="country-card"><span class="country-flag">🌎</span><div class="country-name">LATAM</div><div class="country-norms">Offline-First</div><div class="country-focus">Todos los sectores</div></div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<div class="cta-section" id="cta">
+  <h2>¿Listo para dominar tu operación?</h2>
+  <p>Agenda una demo gratuita y descubre cuánto dinero está perdiendo tu operación hoy — y cómo recuperarlo con inteligencia geoespacial.</p>
+  <div class="cta-btns">
+    <button class="btn-primary" style="font-size:16px;padding:14px 32px">Solicitar Demo Gratuita</button>
+    <button class="btn-secondary" style="font-size:16px;padding:14px 32px">Hablar con un Especialista</button>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-main">
+    <div class="footer-logo-area">
+      <svg viewBox="0 0 260 60" fill="none" xmlns="http://www.w3.org/2000/svg" style="height:48px;width:auto">
+        <!-- Isotipo versión blanca para fondo azul -->
+        <path d="M28 3 C21 3 15 7 12 12 C9 17 8 24 11 29 C13 34 17 38 21 42 C24 46 26 50 28 55 C30 50 32 46 35 42 C39 38 43 34 45 29 C48 24 47 17 44 12 C41 7 35 3 28 3Z" fill="#D0131F"/>
+        <path d="M12 12 C15 7 21 3 28 3 C23 3 18 6 15 10 Z" fill="rgba(255,255,255,0.3)"/>
+        <path d="M44 12 C41 7 35 3 28 3 C33 3 38 6 41 10 Z" fill="rgba(255,255,255,0.3)"/>
+        <path d="M8 20 Q15 16 22 18 Q25 19 28 18 Q31 17 34 18 Q41 20 48 16" stroke="white" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M7 28 Q14 24 21 26 Q24 27 28 26 Q32 25 35 26 Q42 28 49 24" stroke="white" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M9 36 Q15 33 22 35 Q25 36 28 35 Q31 34 35 35 Q41 37 47 34" stroke="white" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        <!-- Texto blanco -->
+        <text x="58" y="30" font-family="'Segoe UI',Arial,sans-serif" font-weight="700" font-size="18" fill="#ffffff" letter-spacing="-0.3">servinformación</text>
+        <text x="58" y="44" font-family="'Segoe UI',Arial,sans-serif" font-size="8" fill="rgba(255,255,255,0.8)" letter-spacing="2">LOCALIZACIÓN INTELIGENTE</text>
+      </svg>
+    </div>
+    <!-- Nav links -->
+    <div class="footer-nav">
+      <div class="footer-nav-title">Navegación</div>
+      <a class="footer-link" onclick="scrollTo('soluciones')">Soluciones logísticas</a>
+      <a class="footer-link" onclick="scrollTo('gmp')">Google Maps Platform</a>
+      <a class="footer-link" onclick="scrollTo('industrias')">Casos de uso por industria</a>
+      <a class="footer-link" onclick="scrollTo('paises')">Cobertura LATAM</a>
+      <a class="footer-link" onclick="scrollTo('cta')">Solicitar demo</a>
+    </div>
+    <!-- Social + web -->
+    <div class="footer-right">
+      <div class="footer-social">
+        <div class="social-icon" title="Facebook">f</div>
+        <div class="social-icon" title="Twitter / X">𝕏</div>
+        <div class="social-icon" title="LinkedIn">in</div>
+        <div class="social-icon" title="YouTube">▶</div>
+        <div class="social-icon" title="Instagram">◉</div>
+      </div>
+      <div class="footer-website">🌐 <a href="#">servinformacion.com</a></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 <strong>Servinformación</strong> · Todos los derechos reservados</div>
+    <div class="footer-badge">Partner autorizado · Google Maps Platform</div>
+  </div>
+</footer>
+
+<script>
+function toggle(id){
+  var el=document.getElementById(id);
+  var isOpen=el.classList.contains('open');
+  document.querySelectorAll('.sol-item').forEach(function(i){i.classList.remove('open')});
+  if(!isOpen) el.classList.add('open');
+}
+function switchInd(idx){
+  document.querySelectorAll('.ind-tab').forEach(function(t,i){t.classList.toggle('active',i===idx)});
+  document.querySelectorAll('.ind-panel').forEach(function(p,i){p.classList.toggle('active',i===idx)});
+}
+function scrollTo(id){
+  var el=document.getElementById(id);
+  if(el) el.scrollIntoView({behavior:'smooth'});
+}
+toggle('sol1');
+</script>
+</body>
+</html>
